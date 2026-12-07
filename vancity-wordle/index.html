@@ -65,7 +65,7 @@ function vancouverDate(){ let s=''; try{ s=new Date().toLocaleDateString('en-CA'
   return s; }
 function puzzleNumber(){ const now=new Date(vancouverDate()+'T12:00:00Z'); const epoch=new Date('2026-01-01T12:00:00Z'); return Math.floor((now-epoch)/86400000)+1; }
 const _pn=puzzleNumber(); const WORD=WORDS[isFinite(_pn)?(_pn-1+WORDS.length*1000)%WORDS.length:0]; const DNUM=isFinite(_pn)?_pn:1;
-const DNUM=puzzleNumber();
+
 const KEY='vancity-wordle:'+vancouverDate();
 let guesses=JSON.parse(localStorage.getItem(KEY)||'[]');
 let current='', done=false;
