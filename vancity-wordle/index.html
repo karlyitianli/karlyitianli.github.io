@@ -6,9 +6,16 @@
 <title>Vancity Wordle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
+    --bg:#ffffff; --panel:#ffffff; --tile:#ffffff; --border:#d3d6da;
+    --text:#1a1a1b; --muted:#787c7e; --green:#6aaa64; --yellow:#c9b458;
+    --gray:#787c7e; --key:#d3d6da; --accent:#6aaa64;
+  }
+  body.dark{
     --bg:#121213; --panel:#121213; --tile:#121213; --border:#3a3a3c;
     --text:#f8f8f8; --muted:#8f8f8f; --green:#538d4e; --yellow:#c9b458;
     --gray:#3a3a3c; --key:#818384; --accent:#538d4e;
@@ -16,10 +23,11 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{margin:0; font-family:'Libre Franklin','Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; align-items:center; user-select:none}
   header{width:100%; max-width:500px; padding:14px 16px 10px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border)}
-  h1{font-family:'Pirata One',cursive; font-size:34px; margin:0; letter-spacing:2px; font-weight:400; text-align:center; width:100%}
-  h1 span{color:var(--text)}
+  h1{font-family:'Yeseva One',serif; font-size:30px; margin:0; letter-spacing:.5px; font-weight:400; text-align:center; width:100%}
   .sub{font-size:12px; color:var(--muted); letter-spacing:1px; font-variant-numeric:tabular-nums}
   .icons button{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:2px 6px}
+  .icons i, .key i{font-size:19px; line-height:1}
+  .key i{font-size:22px}
   #board{display:grid; grid-template-rows:repeat(6,1fr); gap:5px; margin:14px 0 8px}
   .row{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; width:min(330px,88vw)}
   .tile{aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:700; background:var(--tile); border:2px solid var(--border); border-radius:0; text-transform:uppercase; transition:border-color .1s}
@@ -33,24 +41,25 @@
   .absent{background:var(--gray); border-color:var(--gray); color:#fff}
   #keys{width:100%; max-width:520px; padding:0 4px 12px}
   .krow{display:flex; justify-content:center; gap:5px; margin-bottom:6px}
-  .key{flex:1; max-width:44px; height:56px; border:none; border-radius:4px; background:var(--key); color:#fff; font-size:13px; font-weight:700; cursor:pointer; text-transform:uppercase; font-family:inherit}
+  .key{flex:1; max-width:44px; height:56px; border:none; border-radius:4px; background:var(--key); color:var(--text); font-size:13px; font-weight:700; cursor:pointer; text-transform:uppercase; font-family:inherit}
   .key.wide{max-width:70px; font-size:11px; letter-spacing:1px}
   .key.correct{background:var(--green); color:#fff}
   .key.present{background:var(--yellow); color:#fff}
-  .key.absent{background:#3a3a3c; color:#565758}
+  .key.absent{background:var(--gray); color:#fff}
   #msg{min-height:26px; font-size:14px; color:var(--text); text-align:center; padding:0 12px}
   #msg b{color:var(--green)}
   .btn{background:var(--accent); border:none; color:#fff; font-weight:700; letter-spacing:1px; padding:10px 18px; border-radius:4px; cursor:pointer; font-size:13px; margin:2px 4px; font-family:inherit}
-  .btn.ghost{background:var(--key); color:#fff}
+  .btn.ghost{background:var(--key); color:var(--text)}
   footer{font-size:10px; color:var(--muted); padding-bottom:14px; text-align:center; line-height:1.6}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>VAN<span>CITY</span></h1><div class="sub" id="subtitle"></div></div>
+  <div><h1>Vancity Wordle</h1><div class="sub" id="subtitle"></div></div>
   <div class="icons">
-    <button id="hintBtn" title="Hint">&#127878;</button>
-    <button id="statsBtn" title="Stats">&#128202;</button>
+    <button id="themeBtn" title="Dark mode" aria-label="Toggle dark mode"><i class="ph-bold ph-moon"></i></button>
+    <button id="hintBtn" title="Hint" aria-label="Hint"><i class="ph-bold ph-lightbulb"></i></button>
+    <button id="statsBtn" title="Stats" aria-label="Stats"><i class="ph-bold ph-chart-bar"></i></button>
   </div>
 </header>
 <div id="board"></div>
@@ -146,7 +155,7 @@ function flash(t){ const old=msg.innerHTML; msg.textContent=t; setTimeout(()=>{ 
 function buildKeys(){
   const rows=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','BACK']];
   rows.forEach(r=>{ const div=document.createElement('div'); div.className='krow';
-    r.forEach(k=>{ const b=document.createElement('button'); b.className='key'+(k.length>1?' wide':''); b.textContent=k==='BACK'?'\u2329':k; b.dataset.k=k.length>1?null:k;
+    r.forEach(k=>{ const b=document.createElement('button'); b.className='key'+(k.length>1?' wide':''); if(k==='BACK'){b.innerHTML='<i class=\"ph-bold ph-backspace\"></i>';}else{b.textContent=k;} b.dataset.k=k.length>1?null:k;
       b.onclick=()=>{ if(k==='ENTER')submit(); else if(k==='BACK')backspace(); else typeLetter(k); };
       div.appendChild(b); });
     keysEl.appendChild(div); });
@@ -162,6 +171,20 @@ sub.textContent='#'+DNUM+' \u00b7 '+vancouverDate();
 buildKeys();
 paintRows();
 if(!guesses.length) msg.textContent='six guesses, all vancouver words. \u2602\ufe0f';
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('themeBtn');
+  function setTheme(t){
+    document.body.classList.toggle('dark',t==='dark');
+    btn.innerHTML=t==='dark'?'<i class="ph-bold ph-sun"></i>':'<i class="ph-bold ph-moon"></i>';
+    btn.title=t==='dark'?'Light mode':'Dark mode';
+    try{localStorage.setItem('vw-theme',t)}catch(e){}
+  }
+  btn.onclick=function(){setTheme(document.body.classList.contains('dark')?'light':'dark');};
+  var t='light'; try{t=localStorage.getItem('vw-theme')||'light'}catch(e){}
+  setTheme(t);
+})();
 </script>
 </body>
 </html>
