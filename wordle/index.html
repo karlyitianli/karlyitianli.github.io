@@ -4635,6 +4635,8 @@
   content: "\e4fc";
 }
 
+  .confetti{position:fixed;top:-24px;width:9px;height:14px;border-radius:2px;z-index:70;pointer-events:none;animation:confFall linear forwards;opacity:.9}
+  @keyframes confFall{to{transform:translateY(108vh) rotate(680deg)}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -4753,7 +4755,7 @@ function paintRows(){
   guesses.forEach((g,ri)=>{ const s=score(g);
     for(let i=0;i<LEN;i++){ const t=tiles[ri*LEN+i]; t.textContent=g[i]; t.classList.add(s[i]); }});
   const km=rowsToStates(); document.querySelectorAll('.key').forEach(k=>{ const L=k.dataset.k; if(!L)return; const st=km[L]; if(st){ k.classList.remove('correct','present','absent'); k.classList.add(st);} });
-  if(guesses.length){ if(guesses[guesses.length-1]===WORD){ done=true; win(); } else if(guesses.length>=ROWS){ done=true; lose(); } else current=''; }
+  if(guesses.length){ if(guesses[guesses.length-1]===WORD){ done=true; win(false); } else if(guesses.length>=ROWS){ done=true; lose(); } else current=''; }
   else if(guesses.length<ROWS) done=false;
 }
 function typeLetter(ch){ if(done||guesses.length>=ROWS||current.length>=LEN)return; current+=ch; drawCurrent(); }
@@ -4767,7 +4769,7 @@ function submit(){
   guesses.push(current); localStorage.setItem(KEY,JSON.stringify(guesses));
   current=''; paintRowsAnimated();
   const s=score(guesses[guesses.length-1]);
-  if(guesses[guesses.length-1]===WORD){ done=true; updateStats(true); win(); }
+  if(guesses[guesses.length-1]===WORD){ done=true; updateStats(true); win(true); }
   else if(guesses.length>=ROWS){ done=true; updateStats(false); lose(); }
 }
 function paintRowsAnimated(){
@@ -4783,18 +4785,16 @@ function updateStats(winNow){
   else s.streak=0;
   saveStats(s);
 }
-function win(){ const s=loadStats();
-  msg.innerHTML='got it in '+guesses.length+(guesses.length===1?'! ':' tries! ')+'<b>'+WORD+'</b><br><span style="color:var(--muted);font-size:12px">'+(FACTS[WORD]||'')+'</span><br><button class="btn" id="shareBtn">share</button><button class="btn ghost" id="againBtn">new day comes at midnight</button>';
-  document.getElementById('shareBtn').onclick=share;
-  document.getElementById('againBtn').onclick=()=>msg.textContent='';
+function win(celebrate){
+  const tries=guesses.length+(guesses.length===1?' try':' tries');
+  if(celebrate){
+    openModal('got it!','<p class="modal-meta">'+tries+' \u00b7 #'+DNUM+'</p><p style="font-size:30px;font-weight:800;letter-spacing:2px;margin:0 0 8px">'+WORD+'</p>'+(FACTS[WORD]?'<p style="color:var(--muted);font-size:13px">'+FACTS[WORD]+'</p>':'')+'<p>current streak <b>'+(loadStats().streak||0)+'</b></p>');
+    confetti();
+  } else {
+    msg.innerHTML='got it in '+tries+' \u00b7 <b>'+WORD+'</b>';
+  }
 }
-function lose(){ msg.innerHTML='no luck today. the word was <b>'+WORD+'</b><br><span style="color:var(--muted);font-size:12px">'+(FACTS[WORD]||'')+'</span><br><button class="btn" id="shareBtn">share</button>'; document.getElementById('shareBtn').onclick=share; }
-function share(){
-  const head='vancity wordle #'+DNUM+' '+(done&&guesses[guesses.length-1]===WORD?guesses.length+'/6':'x/6');
-  const grid=guesses.map(g=>{ const s=score(g); return g.split('').map((ch,i)=>s[i]==='correct'?'\ud83d\udfe9':(s[i]==='present'?'\ud83d\udfe8':'\u26ab')).join(''); }).join('\n');
-  const text=head+'\n'+grid+'\nword list: all vancouver';
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>flash('copied to clipboard')).catch(()=>flash(text)); } else flash(text);
-}
+function lose(){ msg.innerHTML='no luck today. the word was <b>'+WORD+'</b><br><span style="color:var(--muted);font-size:12px">'+(FACTS[WORD]||'')+'</span>'; }
 function flash(t){ const old=msg.innerHTML; msg.textContent=t; setTimeout(()=>{ if(msg.textContent===t) msg.innerHTML=old; },2200); }
 function buildKeys(){
   const rows=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','BACK']];
@@ -4853,6 +4853,19 @@ paintRows();
     +'<span class="swatch" style="background:var(--gray)"></span>not in the word</p>'
     +'<p>stuck? the lightbulb hands you a clue and a fact. the chart keeps your streak.</p>';
   document.getElementById('helpBtn').onclick=function(){ openModal('vancity wordle', helpHtml); };
+  window.confetti=function(){
+    var cols=['#6aaa64','#c9b458','#5aa9e6','#f26d6d','#1a1a1b'];
+    for(var i=0;i<130;i++){
+      var d=document.createElement('div'); d.className='confetti';
+      d.style.left=(Math.random()*100)+'vw';
+      d.style.background=cols[i%cols.length];
+      d.style.animationDuration=(2.4+Math.random()*1.6)+'s';
+      d.style.animationDelay=(Math.random()*0.7)+'s';
+      d.style.transform='rotate('+Math.round(Math.random()*360)+'deg)';
+      d.addEventListener('animationend',function(){ this.remove(); });
+      document.body.appendChild(d);
+    }
+  };
 })();
 </script>
 </body>
