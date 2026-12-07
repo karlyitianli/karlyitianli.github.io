@@ -4847,18 +4847,27 @@ paintRows();
 <script>(function(){
   var overlay=document.getElementById('overlay'),mTitle=document.getElementById('modalTitle'),mBody=document.getElementById('modalBody');
   window.openModal=function(t,h){ mTitle.textContent=t; mBody.innerHTML=h; overlay.classList.remove('hidden'); };
-  function closeModal(){ overlay.classList.add('hidden'); }
+  function closeModal(){ overlay.classList.add('hidden'); if(nextTimer){clearInterval(nextTimer); nextTimer=null;} }
   document.getElementById('modalClose').onclick=closeModal;
   overlay.addEventListener('click',function(e){ if(e.target===overlay) closeModal(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
   var helpHtml='<p class="modal-meta">'+(sub.textContent||'')+'</p>'
+    +'<p class="modal-meta">new word in <span id="nextWordIn"></span></p>'
     +'<p><b>vancity wordle</b> is a vancouver-flavoured spin on the classic word game: 365 local words, one a day, new word at midnight pacific.</p>'
     +'<p>guess the 5-letter word in six tries. any 5 letters count as a guess; the answer is always a vancouver word.</p>'
     +'<p><span class="swatch" style="background:var(--green)"></span>right letter, right spot<br>'
     +'<span class="swatch" style="background:var(--yellow)"></span>right letter, wrong spot<br>'
     +'<span class="swatch" style="background:var(--gray)"></span>not in the word</p>'
     +'<p>stuck? the lightbulb hands you a clue and a fact. the chart keeps your streak.</p>';
-  document.getElementById('helpBtn').onclick=function(){ openModal('vancity wordle', helpHtml); };
+  var nextTimer=null;
+  function fmtNext(){ var p={}; try{ new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(Date.now()).forEach(function(x){p[x.type]=x.value;}); }catch(e){ return ''; }
+    var s=86400-(+p.hour%24)*3600-(+p.minute)*60-(+p.second);
+    var h=Math.floor(s/3600), m=Math.floor((s%3600)/60);
+    if(s<60) return 'less than a minute';
+    return h>0 ? h+'h '+(m?m+'m':'') : m+'m';
+  }
+  function tickNext(){ var el=document.getElementById('nextWordIn'); if(el) el.textContent=fmtNext(); }
+  document.getElementById('helpBtn').onclick=function(){ openModal('vancity wordle', helpHtml); tickNext(); if(!nextTimer) nextTimer=setInterval(tickNext,1000); };
   window.confetti=function(){
     var cols=['#6aaa64','#c9b458','#5aa9e6','#f26d6d','#1a1a1b'];
     for(var i=0;i<130;i++){
