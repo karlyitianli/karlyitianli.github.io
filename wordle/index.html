@@ -4755,7 +4755,7 @@ function paintRows(){
   guesses.forEach((g,ri)=>{ const s=score(g);
     for(let i=0;i<LEN;i++){ const t=tiles[ri*LEN+i]; t.textContent=g[i]; t.classList.add(s[i]); }});
   const km=rowsToStates(); document.querySelectorAll('.key').forEach(k=>{ const L=k.dataset.k; if(!L)return; const st=km[L]; if(st){ k.classList.remove('correct','present','absent'); k.classList.add(st);} });
-  if(guesses.length){ if(guesses[guesses.length-1]===WORD){ done=true; win(false); } else if(guesses.length>=ROWS){ done=true; lose(); } else current=''; }
+  if(guesses.length){ if(guesses[guesses.length-1]===WORD){ done=true; win(false); } else if(guesses.length>=ROWS){ done=true; lose(false); } else current=''; }
   else if(guesses.length<ROWS) done=false;
 }
 function typeLetter(ch){ if(done||guesses.length>=ROWS||current.length>=LEN)return; current+=ch; drawCurrent(); }
@@ -4770,7 +4770,7 @@ function submit(){
   current=''; paintRowsAnimated();
   const s=score(guesses[guesses.length-1]);
   if(guesses[guesses.length-1]===WORD){ done=true; updateStats(true); win(true); }
-  else if(guesses.length>=ROWS){ done=true; updateStats(false); lose(); }
+  else if(guesses.length>=ROWS){ done=true; updateStats(false); lose(true); }
 }
 function paintRowsAnimated(){
   const ri=guesses.length-1; const row=board.children[ri]; const s=score(guesses[ri]);
@@ -4794,7 +4794,13 @@ function win(celebrate){
     msg.innerHTML='got it in '+tries+' \u00b7 <b>'+WORD+'</b>';
   }
 }
-function lose(){ msg.innerHTML='no luck today. the word was <b>'+WORD+'</b><br><span style="color:var(--muted);font-size:12px">'+(FACTS[WORD]||'')+'</span>'; }
+function lose(celebrate){
+  if(celebrate){
+    openModal('no luck','<p class="modal-meta">#'+DNUM+'</p><p style="font-size:30px;font-weight:800;letter-spacing:2px;margin:0 0 8px">'+WORD+'</p>'+(FACTS[WORD]?'<p style="color:var(--muted);font-size:13px">'+FACTS[WORD]+'</p>':''));
+  } else {
+    msg.innerHTML='no luck today. the word was <b>'+WORD+'</b>'+(FACTS[WORD]?'<br><span style="color:var(--muted);font-size:12px">'+FACTS[WORD]+'</span>':'');
+  }
+}
 function flash(t){ const old=msg.innerHTML; msg.textContent=t; setTimeout(()=>{ if(msg.textContent===t) msg.innerHTML=old; },2200); }
 function buildKeys(){
   const rows=[['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['ENTER','Z','X','C','V','B','N','M','BACK']];
