@@ -4846,31 +4846,36 @@ function revealRest(){
   }, 700+i*900));
 }
 function lose(){ revealRest(); }
-function lossModal(){ openModal('no luck',
+function lossModal(){ recordResult(false); openModal('no luck',
   '<p class="modal-meta">'+(sub.textContent||'')+'</p>'
   +'<p style="font-size:26px;font-weight:800;letter-spacing:1px;margin:0 0 8px">no luck</p>'
   +'<p>the answers are up on the board. the chart keeps your streak honest.</p>'
   +'<p class="modal-meta">new puzzle in <span id="nextPuzzleIn"></span></p>');
   tickNext(); if(!nextTimer) nextTimer=setInterval(tickNext,1000); }
-function win(){
+function recordResult(winFlag){
   const s=loadStats();
   if(!s.doneDates) s.doneDates={};
   if(!s.doneDates[vancouverDate()]){
     s.doneDates[vancouverDate()]=mistakes;
     s.played=(s.played||0)+1;
-    if(mistakes<4) s.wins=(s.wins||0)+1;
-    if(mistakes===0) s.perfect=(s.perfect||0)+1;
-    PU.groups.forEach(g=>{ s.dist=s.dist||[0,0,0,0]; if(solvedD.includes(g.d)) s.dist[g.d]=(s.dist[g.d]||0)+1; });
+    if(winFlag) s.wins=(s.wins||0)+1;
+    if(winFlag&&mistakes===0) s.perfect=(s.perfect||0)+1;
+    s.dist=s.dist||[0,0,0,0];
+    PU.groups.forEach(g=>{ if(solvedD.includes(g.d)) s.dist[g.d]=(s.dist[g.d]||0)+1; });
     const yesterday=new Date(Date.now()-24*3600000).toLocaleDateString('en-CA',{timeZone:'America/Vancouver'});
-    s.streak=(s.lastWin===yesterday)?(s.streak||0)+1:1;
-    s.best=Math.max(s.best||0,s.streak); s.lastWin=vancouverDate();
+    s.streak=winFlag?((s.lastWin===yesterday)?(s.streak||0)+1:1):0;
+    if(winFlag) s.lastWin=vancouverDate();
+    s.best=Math.max(s.best||0,s.streak);
     saveStats(s);
   }
+}
+function win(){
+  recordResult(true);
   window.confetti();
   openModal('got it!',
     '<p class="modal-meta">'+(sub.textContent||'')+'</p>'
     +'<p style="font-size:28px;font-weight:800;letter-spacing:1px;margin:0 0 8px">'+(mistakes===0?'flawless!':'solved with '+mistakes+' mistake'+(mistakes===1?'':'s'))+'</p>'
-    +'<p>'+sel? '':'the chart has your streak and your perfects.'+'</p>'
+    +'<p>the chart has your streak and your perfects.</p>'
     +'<p class="modal-meta">new puzzle in <span id="nextPuzzleIn"></span></p>');
   tickNext(); if(!nextTimer) nextTimer=setInterval(tickNext,1000);
 }
