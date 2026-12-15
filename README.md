@@ -1,7 +1,8 @@
 # Karl Li — Personal Site
 
 Personal portfolio site for Karl Li, Product Designer based in Vancouver, BC.
-Live at https://karlyitianli.github.io/, hosted on GitHub Pages.
+Live at https://karls.design/, hosted on GitHub Pages (custom domain
+at Porkbun with auto-renew).
 
 This site is an exact copy of the Framer project `karls.design`
 (https://karlli.framer.website/), rebuilt as static HTML, CSS, and JavaScript
@@ -38,19 +39,21 @@ to `main`, GitHub Pages serves it.
   Outcomes are stated honestly: 48.2% engaged against a 50% goal, 4 of
   6 customers live. Interview prep and personal background from the doc
   were left out.
-- `/wats/`, `/greenhouse/` — Placeholder pages for the other case
-  studies, in the same three-column layout as `/level/`. The left nav
-  has Back, the four section pills, and Next; the right panel has the
-  logo, tagline, Role, Team (except WATS, which has none), Timeline,
-  and Skills. The middle column is still blank for now and will be
-  filled in following the `/level/` example. Section pills are dead
-  links until the middle has sections. WATS: Design Lead, 1 month.
-  Greenhouse: Senior Product Designer, Applied Machine Learning, 1
-  month. Both reuse the Level skills (Product strategy, Systems
-  thinking) for now.
+- `/wats/` — WATS case study, "Waste, metered like a utility", in the
+  same three-column layout as `/level/`: sticky section nav on the
+  left, case study in the centre, project details on the right (Role:
+  Founding Designer, no Team row, Timeline: Feb 2025 – Aug 2026,
+  Skills: Brand identity, Product design, Design systems, Product
+  strategy). Filled Dec 15, 2026 from Karl's resume and Notion impact
+  sheet, reusing the homepage dashboard image as the hero.
+- `/greenhouse/` — Greenhouse case study, "Global search", in the same
+  three-column layout as `/level/`: sticky section nav on the left,
+  case study in the centre, project details on the right (Role: Senior
+  Product Designer, Team: Applied Machine Learning, Timeline: 1 month,
+  Skills: Product strategy, Systems thinking).
 - Back and Next: every case study page has Back to the homepage and Next
   to the next case study in homepage order (WATS, Greenhouse, Level,
-  Attentive, Quil), landing on placeholders too, and wrapping from Quil
+  Attentive, Quil), and wrapping from Quil
   back to WATS. Next stays plain "Next", no company name.
 - `/design-system/` — Design system reference for this site: colour tokens,
   typography, components, and layout breakpoints, with live samples.
@@ -107,8 +110,8 @@ to `main`, GitHub Pages serves it.
   custom properties in `:root`, Flexbox layout, no preprocessor or
   framework.
 - Vanilla JavaScript, no libraries or modules.
-- Hosting: GitHub Pages, free static hosting, branch `main`, no custom
-  domain, HTTPS by default. Deploys automatically on every push, usually
+- Hosting: GitHub Pages, free static hosting, branch `main`, custom
+  domain `karls.design` at Porkbun with auto-renew, HTTPS by default. Deploys automatically on every push, usually
   live in about a minute, with `Cache-Control: max-age=600`, so hard
   refresh or add `?v=N` to see a fresh copy. No Vercel, no Cloudflare, no
   server, no database, no analytics.
