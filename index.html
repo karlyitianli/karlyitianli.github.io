@@ -25,9 +25,9 @@
     --surface: #fcfcfc;
     --tan: #f9f3e6;
     --ink: #292929;
-    --muted: #7e7e7e;
+    --muted: #6e6e6e;
     --border: rgba(18, 18, 18, 0.07);
-    --gold: #b58900;
+    --gold: #916e00;
     --gold-hover: #806000;
     --white: #ffffff;
     --icon-grey: #707070;
@@ -54,6 +54,12 @@
   a { color: inherit; text-decoration: none; }
   a:hover { text-decoration: none; }
   p { margin: 0; }
+  h1, h2 { margin: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--ink); color: var(--white); padding: 8px 16px; border-radius: 999px; font-size: 14px; line-height: 20px; text-decoration: none; transition: top 0.15s ease; }
+  .skip-link:focus-visible { top: 16px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
   .page { max-width: 1440px; margin: 0 auto; display: flex; gap: 24px; align-items: flex-start; }
   .left { padding: 24px 0 24px 24px; position: sticky; top: 0; flex: 0 0 auto; }
   .sidebar {
@@ -110,12 +116,12 @@
   .contact-row .label { display: flex; align-items: center; gap: 8px; }
   .contact-row .label .ph { font-size: 16px; flex: 0 0 auto; color: var(--icon-grey); }
   .contact-row .value { color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .contact-row:hover { opacity: 0.5; }
+  .contact-row:hover .label { color: var(--muted); }
   .cursor-tip {
     position: fixed; left: 0; top: 0; z-index: 100;
     display: none; align-items: center; gap: 8px;
     padding: 8px 12px 8px 8px;
-    background: #7e7e7e; color: #fff; border-radius: 99px;
+    background: var(--muted); color: #fff; border-radius: 99px;
     font-family: "Inter", sans-serif; font-size: 14px; line-height: 20px;
     pointer-events: none; white-space: nowrap;
   }
@@ -137,7 +143,8 @@
   .card { background: var(--tan); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: block; }
   .card.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   .card.reveal.in-view { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .card.reveal { opacity: 1; transform: none; transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .card.reveal { opacity: 1; transform: none; transition: none; } .colon { animation: none; } .skip-link { transition: none; } }
+  .card.reveal:focus-visible { opacity: 1; transform: none; transition: none; }
   a.card:hover { text-decoration: none; }
   .card-head { display: flex; align-items: center; gap: 12px; padding: 12px; }
   .card-logo { width: 56px; height: 56px; flex: 0 0 auto; border-radius: 12px; object-fit: cover; display: block; background: #fff; }
@@ -173,21 +180,22 @@
 </style>
 </head>
 <body>
-<main class="page">
+<a class="skip-link" href="#content">Skip to case studies</a>
+<div class="page">
   <div class="left">
     <aside class="sidebar">
       <div class="top">
         <div class="location-time">
-          <span>🇨🇦 Vancouver, BC</span>
+          <span><span aria-hidden="true">🇨🇦</span> Vancouver, BC</span>
           <span class="local-time">
             <i class="ph ph-clock" aria-hidden="true"></i>
             <span id="clock">12:00 AM PDT</span>
           </span>
         </div>
         <div class="profile">
-          <img class="portrait" decoding="async" sizes="56px" srcset="https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?scale-down-to=512&amp;width=765&amp;height=744 512w,https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?width=765&amp;height=744 765w" src="https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?width=765&amp;height=744" alt="Karl Li" width="56" height="56">
+          <img class="portrait" decoding="async" sizes="56px" srcset="https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?scale-down-to=512&amp;width=765&amp;height=744 512w,https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?width=765&amp;height=744 765w" src="https://framerusercontent.com/images/sg6ZHyFZmNrGPsJJwphTF7EqpWA.png?width=765&amp;height=744" alt="" width="56" height="56">
           <div class="identity">
-            <p class="name">Karl Li</p>
+            <h1 class="name">Karl Li</h1>
             <p class="role">Product designer</p>
           </div>
         </div>
@@ -200,85 +208,86 @@
           <div class="contact-links">
             <a class="contact-row" href="https://docs.google.com/document/d/157TECODsRMnPA10_hurluWfFheK8Xdb2fbJapuPxo8o/edit?tab=t.0" target="_blank" rel="noopener">
               <span class="label"><i class="ph ph-file-text" aria-hidden="true"></i>Resume</span>
-              <span class="value">August 2026</span>
+              <span class="value">August 2026</span><span class="sr-only">(opens in new tab)</span>
             </a>
             <a class="contact-row" href="https://www.linkedin.com/in/karlyitianli/" target="_blank" rel="noopener">
               <span class="label"><i class="ph ph-linkedin-logo" aria-hidden="true"></i>LinkedIn</span>
-              <span class="value">/karlyitianli</span>
+              <span class="value">/karlyitianli</span><span class="sr-only">(opens in new tab)</span>
             </a>
-            <button class="contact-row email" type="button" id="copyEmail">
+            <button class="contact-row email" type="button" id="copyEmail" aria-label="Email, copy karl.yitian.li@gmail.com">
               <span class="label"><i class="ph ph-envelope" aria-hidden="true"></i>Email</span>
               <span class="value" id="emailValue">karl.yitian.li@gmail.com</span>
             </button>
+            <span class="sr-only" role="status" id="copyStatus"></span>
           </div>
         </div>
       </div>
       <a class="download" href="https://docs.google.com/document/d/157TECODsRMnPA10_hurluWfFheK8Xdb2fbJapuPxo8o/edit?tab=t.0" target="_blank" rel="noopener">
         <i class="ph ph-download-simple" aria-hidden="true"></i>
-        Download resume
+        Download resume<span class="sr-only">(opens in new tab)</span>
       </a>
     </aside>
   </div>
-  <div class="right">
+  <main class="right" id="content" tabindex="-1">
     <section class="cards" aria-label="Case Studies">
       <a class="card" href="/wats">
         <div class="card-head">
-          <img class="card-logo" decoding="async" sizes="56px" srcset="https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?scale-down-to=512&amp;width=1024&amp;height=1024 512w,https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?width=1024&amp;height=1024 1024w" src="https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?width=1024&amp;height=1024" alt="WATS logo" width="56" height="56">
+          <img class="card-logo" decoding="async" sizes="56px" srcset="https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?scale-down-to=512&amp;width=1024&amp;height=1024 512w,https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?width=1024&amp;height=1024 1024w" src="https://framerusercontent.com/images/mVSH0dEO32Z4BhAnCA8YlKimeQ.png?width=1024&amp;height=1024" alt="" width="56" height="56">
           <div class="card-info">
-            <p class="card-title">WATS</p>
+            <h2 class="card-title">WATS</h2>
             <p class="card-sub">Waste as a measured utility</p>
           </div>
           <span class="card-years">2025 – 2026</span>
         </div>
-        <div class="card-preview"><img decoding="async" fetchpriority="high" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?width=2160&amp;height=1350" alt="WATS metrics dashboard" width="2160" height="1350"></div>
+        <div class="card-preview"><img decoding="async" fetchpriority="high" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/pmYfhtd3OFXm4hyJPA3SDKiEBj4.png?width=2160&amp;height=1350" alt="" width="2160" height="1350"></div>
       </a>
       <a class="card" href="/greenhouse">
         <div class="card-head">
-          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/0coXZ0gI0ZAIMEVBeygLUJD00.png?width=400&amp;height=400" alt="Greenhouse logo" width="56" height="56">
+          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/0coXZ0gI0ZAIMEVBeygLUJD00.png?width=400&amp;height=400" alt="" width="56" height="56">
           <div class="card-info">
-            <p class="card-title">Greenhouse</p>
+            <h2 class="card-title">Greenhouse</h2>
             <p class="card-sub">Making hiring work for everyone</p>
           </div>
           <span class="card-years">2024 – 2025</span>
         </div>
-        <div class="card-preview"><img decoding="async" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?width=2160&amp;height=1350" alt="Greenhouse command palette" width="2160" height="1350"></div>
+        <div class="card-preview"><img decoding="async" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/ukw50Jrd4u7WUAHZfe9IjyNQ.png?width=2160&amp;height=1350" alt="" width="2160" height="1350"></div>
       </a>
       <a class="card" href="/level">
         <div class="card-head">
-          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/lIPgPoH09Kfsj7b6txqdiU9KoA.png?width=100&amp;height=100" alt="Level logo" width="56" height="56">
+          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/lIPgPoH09Kfsj7b6txqdiU9KoA.png?width=100&amp;height=100" alt="" width="56" height="56">
           <div class="card-info">
-            <p class="card-title">Level</p>
+            <h2 class="card-title">Level</h2>
             <p class="card-sub">Employee benefits on 1 card</p>
           </div>
           <span class="card-years">2022 – 2023</span>
         </div>
-        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?width=2160&amp;height=1350" alt="Level app" width="2160" height="1350"></div>
+        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/PEDZcuqWHCx1QMp5SOQjxYAA1uA.png?width=2160&amp;height=1350" alt="" width="2160" height="1350"></div>
       </a>
       <a class="card" href="/attentive">
         <div class="card-head">
-          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/ZEfl5vTtGqXq06VwEmK8O4E.png?width=100&amp;height=100" alt="Attentive logo" width="56" height="56">
+          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/ZEfl5vTtGqXq06VwEmK8O4E.png?width=100&amp;height=100" alt="" width="56" height="56">
           <div class="card-info">
-            <p class="card-title">Attentive</p>
+            <h2 class="card-title">Attentive</h2>
             <p class="card-sub">SMS marketing for digital brands</p>
           </div>
           <span class="card-years">2021 – 2022</span>
         </div>
-        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?width=2160&amp;height=1350" alt="Attentive dashboard" width="2160" height="1350"></div>
+        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/XqXv1NqHKZQd9meHlCqytrME8.png?width=2160&amp;height=1350" alt="" width="2160" height="1350"></div>
       </a>
       <a class="card" href="/quil">
         <div class="card-head">
-          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/qeC0wc5FnpHpXaG1Jjdgpxsgpk.png?width=100&amp;height=100" alt="Quil logo" width="56" height="56">
+          <img class="card-logo" decoding="async" src="https://framerusercontent.com/images/qeC0wc5FnpHpXaG1Jjdgpxsgpk.png?width=100&amp;height=100" alt="" width="56" height="56">
           <div class="card-info">
-            <p class="card-title">Quil</p>
+            <h2 class="card-title">Quil</h2>
             <p class="card-sub">Care navigation during COVID-19</p>
           </div>
           <span class="card-years">2020 – 2021</span>
         </div>
-        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?width=2160&amp;height=1350" alt="Quil journeys" width="2160" height="1350"></div>
+        <div class="card-preview"><img decoding="async" loading="lazy" sizes="(min-width: 1280px) 948px, (min-width: 1024px) calc(100vw - 448px), (min-width: 768px) calc(100vw - 72px), calc(100vw - 40px)" srcset="https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=512&amp;width=2160&amp;height=1350 512w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=1024&amp;width=2160&amp;height=1350 1024w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?scale-down-to=2048&amp;width=2160&amp;height=1350 2048w,https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?width=2160&amp;height=1350 2160w" src="https://framerusercontent.com/images/UjWbhJi3TRVIfPkhekMff07YKk4.png?width=2160&amp;height=1350" alt="" width="2160" height="1350"></div>
       </a>
     </section>
-  </div>
-</main>
+  </main>
+</div>
 <div class="cursor-tip" id="cursorTip" aria-hidden="true"><i class="ph ph-arrow-square-out" id="cursorTipIcon"></i><span id="cursorTipText">Open tab</span></div>
 <script>
   function updateClock() {
@@ -338,10 +347,12 @@
     var email = "karl.yitian.li@gmail.com";
     function done() {
       emailValue.textContent = "Copied!";
+      document.getElementById("copyStatus").textContent = "Email address copied";
       if (tipKind === "copy") tipText.textContent = "Copied!";
       clearTimeout(tipCopiedTimer);
       tipCopiedTimer = setTimeout(function () {
         emailValue.textContent = email;
+        document.getElementById("copyStatus").textContent = "";
         if (tipKind === "copy" && tip.classList.contains("show")) tipText.textContent = "Copy";
       }, 1000);
     }

@@ -60,7 +60,7 @@ to `main`, GitHub Pages serves it.
 ## Design tokens
 
 - Surface `#fcfcfc`, Tan `#f9f3e6`, Beige `#f5f2eb`, Ink `#292929`,
-  Muted `#7e7e7e`, Gold `#b58900`, Gold hover `#806000`,
+  Muted `#6e6e6e`, Gold `#916e00`, Gold hover `#806000`,
   Border `rgba(18, 18, 18, 0.07)`, White `#ffffff`, Icon grey `#707070`.
 - Page background is a 15x15px grid SVG (`grid.svg`, stroke `#121212` at 0.07 opacity) tiled over Surface.
 - Breakpoints: Desktop 1440px+, Laptop 1280–1439px, Tablet 1024–1279px,
@@ -87,7 +87,7 @@ to `main`, GitHub Pages serves it.
   to the viewport). Resume and LinkedIn show "Open tab" with a Phosphor
   Arrow Square Out icon, Email shows "Copy" with a Copy icon. The native
   pointer cursor stays visible; touch devices show no tooltip. Contact
-  rows dim to 0.5 opacity on hover.
+  rows dim the label to Muted on hover.
 - All JavaScript is vanilla, one inline `<script>` block per page.
 
 ## Images and favicon
@@ -308,7 +308,7 @@ Pages. All commits are on `main` in `karlyitianli.github.io`, newest first.
 - `59517b5` — Cursor tooltip added: a shared pill follows the mouse
   (+16px offset, clamped to the viewport), native pointer cursor kept,
   "Open tab" for Resume and LinkedIn, "Copy" switching to "Copied!" for
-  1 second on Email, rows dim to 0.5 opacity on hover, nothing special
+  1 second on Email, rows dim the label to Muted on hover, nothing special
   on touch devices.
 - `acdf381` — Extra 24px removed from the sidebar: Framer's Sidebar gap
   is 0, the 24px before the Download button comes from Contact
