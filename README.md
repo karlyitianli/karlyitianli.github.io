@@ -68,10 +68,9 @@ to `main`, GitHub Pages serves it.
 
 ## Typography and icons
 
-- Inter 4.000, loaded from Framer's own `.woff2` files (weights 400, 500,
-  600), not Google Fonts, because Google's static Inter strips the
-  character variant features. OpenType features `cv03, cv04, cv09, cv11,
-  blwf` are on everywhere; in Inter 4 the single-storey "a" is `cv11`.
+- Libre Franklin from Google Fonts (weights 400, 500, 600), with Inter
+  and system-ui as fallbacks. Inter 4.000 still loads from Framer's own
+  `.woff2` files as the first fallback. Minimum text size 14px, body 16px.
 - DM Mono (weight 400, from Google Fonts) for the small location, clock,
   and label text.
 - Phosphor Icons, `@phosphor-icons/web 2.1.1`, regular weight.

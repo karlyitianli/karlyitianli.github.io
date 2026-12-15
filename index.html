@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://framerusercontent.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Inter from Framer's own font files, not Google Fonts.
      Google's static Inter strips all character-variant OpenType
@@ -36,10 +36,9 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Libre Franklin", "Inter", system-ui, sans-serif;
     /* Framer Inter presets use these OpenType features: cv03 is the
        single-storey "a", cv04 the single-storey "g", plus cv09, cv11, blwf. */
-    font-feature-settings: "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1, "blwf" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--surface);
@@ -47,7 +46,7 @@
     background-size: 15px 15px;
     background-repeat: repeat;
     color: var(--ink);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 20px;
     letter-spacing: -0.1px;
   }
@@ -56,7 +55,7 @@
   p { margin: 0; }
   h1, h2 { margin: 0; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-  .skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--ink); color: var(--white); padding: 8px 16px; border-radius: 999px; font-size: 14px; line-height: 20px; text-decoration: none; transition: top 0.15s ease; }
+  .skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--ink); color: var(--white); padding: 8px 16px; border-radius: 999px; font-size: 16px; line-height: 24px; text-decoration: none; transition: top 0.15s ease; }
   .skip-link:focus-visible { top: 16px; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -81,7 +80,7 @@
     align-items: center;
     gap: 12px;
     font-family: "DM Mono", ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 16px;
     letter-spacing: 0.6px;
     color: var(--muted);
@@ -102,7 +101,7 @@
   }
   .identity { flex: 1; min-width: 0; }
   .name { font-size: 24px; line-height: 32px; letter-spacing: -0.8px; font-weight: 400; }
-  .role { font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--muted); }
+  .role { font-size: 16px; line-height: 24px; letter-spacing: -0.1px; color: var(--muted); }
   .about p { margin: 0 0 20px; }
   .about p:last-child { margin-bottom: 0; }
   .contact { display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
@@ -122,7 +121,7 @@
     display: none; align-items: center; gap: 8px;
     padding: 8px 12px 8px 8px;
     background: var(--muted); color: #fff; border-radius: 99px;
-    font-family: "Inter", sans-serif; font-size: 14px; line-height: 20px;
+    font-family: "Libre Franklin", "Inter", system-ui, sans-serif; font-size: 16px; line-height: 24px;
     pointer-events: none; white-space: nowrap;
   }
   .cursor-tip.show { display: flex; }
@@ -133,7 +132,7 @@
     background: var(--gold); color: var(--white);
     border: 1px solid var(--border); border-radius: 8px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06);
-    font-family: "Inter", sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0;
+    font-family: "Libre Franklin", "Inter", system-ui, sans-serif; font-size: 16px; font-weight: 400; line-height: 24px; letter-spacing: 0;
     cursor: pointer;
   }
   .download:hover { background: var(--gold-hover); }
@@ -150,8 +149,8 @@
   .card-logo { width: 56px; height: 56px; flex: 0 0 auto; border-radius: 12px; object-fit: cover; display: block; background: #fff; }
   .card-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .card-title { font-size: 24px; line-height: 32px; letter-spacing: -0.8px; font-weight: 400; }
-  .card-sub { font-size: 14px; line-height: 20px; letter-spacing: -0.1px; color: var(--muted); }
-  .card-years { font-size: 14px; line-height: 20px; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+  .card-sub { font-size: 16px; line-height: 24px; letter-spacing: -0.1px; color: var(--muted); }
+  .card-years { font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
   .card-preview { padding: 0 12px 12px; }
   .card-preview img { width: 100%; height: auto; aspect-ratio: 2160 / 1350; object-fit: cover; border-radius: 12px; display: block; }
   @media (min-width: 1024px) and (max-width: 1279.98px) {
