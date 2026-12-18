@@ -56,10 +56,11 @@ a file, push to `main`, GitHub Pages serves it at https://karls.design/
 - [x] Card logo border
 - [x] GA4 `G-V860QR9DCR` on all nine pages, GTM-W5CLH2X2 removed (Dec 18, 2026)
 - [x] PROJECT_STATUS.md (this file)
+- [x] GA4 confirmed receiving hits: Karl checked Reports → Realtime in
+      Google Analytics on Dec 18 and saw the visits (the first real-time
+      visits were generated shortly after deploy)
 
 ### Open
 
-- [ ] Confirm GA4 is receiving hits (Reports → Realtime in Google Analytics;
-      first real-time visits were generated Dec 18 shortly after deploy)
 - [ ] Vancouver Wordle lives in `wordle/` (deployed at karls.design/wordle);
       its status is tracked in its own repo, not here
