@@ -62,5 +62,8 @@ a file, push to `main`, GitHub Pages serves it at https://karls.design/
 
 ### Open
 
-- [ ] Vancouver Wordle lives in `wordle/` (deployed at karls.design/wordle);
+- [x] Vancouver Wordle lives in `wordle/` (deployed at karls.design/wordle);
       its status is tracked in its own repo, not here
+- [x] Singapore Wordle lives in `singapore-wordle/` (deployed at
+      karls.design/singapore-wordle), added Dec 20, 2026; a retheme of
+      vancity-wordle, source of truth in karlyitianli/singapore-wordle
