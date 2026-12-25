@@ -62,6 +62,15 @@ a file, push to `main`, GitHub Pages serves it at https://karls.design/
    "guesses must be real words". Sources patched: karlyitianli/vancity-wordle
    and karlyitianli/singapore-wordle; copies here are deploy mirrors.
 
+10. **Connections grid actually shuffles (Dec 24, 2026).** Bug from
+   Karl's screenshot: the board always rendered in group order. The
+   shuffle code ran and saved an order array, but renderGrid() iterated
+   the raw item list and never read it. Fix: renderGrid() now walks the
+   saved order; the shuffle button rebuilds it over the unsolved items;
+   and each page load reshuffles the unsolved tiles (solved groups stay
+   as bands), so a refresh never shows a grouped board. Per-day progress
+   (solved groups, mistakes) still persists.
+
 ## Tasks
 
 ### Done

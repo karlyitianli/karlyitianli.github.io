@@ -4769,6 +4769,7 @@ let order=saved.order||null;
 
 const allItems=[]; PU.groups.forEach(g=>g.items.forEach(w=>allItems.push({t:w,d:g.d})));
 if(!order){ order=allItems.map((_,i)=>i); for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } }
+if(!done){ order=allItems.map((_,i)=>i).filter(i=>!solvedD.includes(allItems[i].d)); for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; } }
 
 const grid=document.getElementById('grid'), solvedEl=document.getElementById('solved');
 const dotsEl=document.getElementById('dots'), mistLabel=document.getElementById('mistLabel');
@@ -4791,7 +4792,7 @@ function renderSolved(){
 }
 function renderGrid(){
   grid.innerHTML='';
-  remaining().forEach(it=>{
+  order.map(i=>allItems[i]).filter(it=>!solvedD.includes(it.d)).forEach(it=>{
     const el=document.createElement('button'); el.className=tileClass(it.t); el.textContent=it.t;
     el.onclick=function(){ if(busy||done) return; toggle(it); };
     grid.appendChild(el);
@@ -4816,7 +4817,7 @@ function paintDots(){
   mistLabel.textContent=mistakes>=4?'':'mistakes remaining:';
 }
 function shuffle(){ if(busy||done) return;
-  const items=remaining(); order=items.map((_,i)=>i);
+  order=allItems.map((_,i)=>i).filter(i=>!solvedD.includes(allItems[i].d));
   for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
   sel=[]; renderGrid(); save();
 }
