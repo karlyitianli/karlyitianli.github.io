@@ -53,6 +53,15 @@ a file, push to `main`, GitHub Pages serves it at https://karls.design/
    puzzles, zero duplicate words within any puzzle, zero repeats across
    puzzles, 1,840 distinct words. Today's puzzle (#358) is untouched.
 
+9. **Wordle dictionary check (Dec 24, 2026).** Both Wordles now reject
+   non-dictionary guesses: submit() flashes "not in the word list" and the
+   guess consumes no turn. dict.js (~15.9k five-letter words: the dwyl
+   english-words list, every answer word, and six Singlish staples on the
+   Singapore game) loads before the game; if it fails to load the game
+   falls back to the old any-letters behaviour. Help text now reads
+   "guesses must be real words". Sources patched: karlyitianli/vancity-wordle
+   and karlyitianli/singapore-wordle; copies here are deploy mirrors.
+
 ## Tasks
 
 ### Done

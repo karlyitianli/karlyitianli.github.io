@@ -13,6 +13,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Singapore Wordle</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -4707,7 +4708,7 @@
   #modalBody .statrow{display:flex;justify-content:space-between;padding:6px 0;}  #modalBody .statrow:last-child{border-bottom:none}
   #modalBody .statrow b{font-variant-numeric:tabular-nums}
 </style>
-</head>
+<script src="dict.js"></script></head>
 <body>
 <header>
   <div><h1>Singapore Wordle</h1><div class="sub" id="subtitle"></div></div>
@@ -4774,6 +4775,7 @@ function drawCurrent(){ const tiles=board.children[guesses.length].children;
 function submit(){
   if(done)return;
   if(current.length<LEN){ flash('not enough letters'); return; }
+  if(current!==WORD && window.WORDLE_DICT && !window.WORDLE_DICT.has(current)){ flash('not in the word list'); return; }
   if(guesses.includes(current)){ flash('you already tried that one'); return; }
   guesses.push(current); localStorage.setItem(KEY,JSON.stringify(guesses));
   current=''; paintRowsAnimated();
@@ -4863,7 +4865,7 @@ paintRows();
   var helpHtml='<p class="modal-meta">'+(sub.textContent||'')+'</p>'
     +'<p class="modal-meta">new word in <span id="nextWordIn"></span></p>'
     +'<p><b>singapore wordle</b> is a singapore-flavoured spin on the classic word game: 365 local words, one a day, new word at midnight Singapore time.</p>'
-    +'<p>guess the 5-letter word in six tries. any 5 letters count as a guess; the answer is always a singapore word.</p>'
+    +'<p>guess the 5-letter word in six tries. guesses must be real words; the answer is always a singapore word.</p>'
     +'<p><span class="swatch" style="background:var(--green)"></span>right letter, right spot<br>'
     +'<span class="swatch" style="background:var(--yellow)"></span>right letter, wrong spot<br>'
     +'<span class="swatch" style="background:var(--gray)"></span>not in the word</p>'
