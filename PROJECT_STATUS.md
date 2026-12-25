@@ -43,6 +43,16 @@ a file, push to `main`, GitHub Pages serves it at https://karls.design/
    the remaining seven). `vancity-wordle/` left as a plain redirect stub
    to `../wordle/`.
 
+8. **Vancouver Connections word de-dupe (Dec 24, 2026).** Seven words
+   appeared in two different puzzles (Lost Lagoon, Granville, Market,
+   Seymour, Tsawwassen, Whistler, Victoria). Kept the better-fitting
+   occurrence and swapped in fresh words: Lafarge Lake (park lakes),
+   Stadium (skytrain stations), Water Park (Granville Island spots),
+   Mosquito Creek (north shore rivers), Earls Cove (ferry terminals),
+   Sunshine Coast and White Rock (day trips). Post-fix check: 115
+   puzzles, zero duplicate words within any puzzle, zero repeats across
+   puzzles, 1,840 distinct words. Today's puzzle (#358) is untouched.
+
 ## Tasks
 
 ### Done
